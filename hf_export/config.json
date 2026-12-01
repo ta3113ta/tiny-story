@@ -1,0 +1,15 @@
+{
+  "vocab_size": 29312,
+  "context_length": 512,
+  "emb_dim": 192,
+  "n_heads": 3,
+  "n_blocks": 3,
+  "dropout": 0.1,
+  "mlp_type": "swiglu",
+  "tokenizer": "gpt2",
+  "architecture": "Transformer",
+  "vocab_map": "vocab_compact.json",
+  "run_name": "more-context-256-long",
+  "step": 89250,
+  "best_val_loss": 1.9112043952941895
+}

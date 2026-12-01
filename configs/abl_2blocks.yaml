@@ -1,0 +1,37 @@
+# Ablation: 2 transformer blocks instead of 3
+run_name: abl_2blocks
+seed: 42
+
+model:
+  vocab_size: 50304
+  context_length: 128
+  emb_dim: 192
+  n_heads: 3
+  n_blocks: 2
+  dropout: 0.1
+  mlp_type: swiglu
+
+data:
+  h5_path: data/stories.h5
+  encoding: gpt2
+
+train:
+  batch_size: 32
+  learning_rate: 3.0e-4
+  max_iters: 9000
+  eval_interval: 250
+  eval_iters: 50
+  weight_decay: 0.1
+  betas: [0.9, 0.95]
+  grad_clip: 1.0
+  warmup_iters: 200
+  min_lr: 3.0e-5
+  use_amp: true
+
+wandb:
+  enabled: true
+  project: tiny-story
+
+checkpoint:
+  dir: runs
+  resume: true

@@ -1,0 +1,49 @@
+[project]
+name = "tiny-story"
+version = "0.1.0"
+description = "Small decoder-only Transformer trained on TinyStories"
+readme = "README.md"
+authors = [
+    { name = "ta3113ta", email = "wuttichai3113@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "datasets>=5.2.0",
+    "h5py>=3.16.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0",
+    "safetensors>=0.7.0",
+    "tiktoken>=0.14.0",
+    "torch>=2.14.1",
+    "torchinfo>=1.8.0",
+    "triton-windows>=3.9.0.post30",
+    "wandb>=0.23.0",
+]
+
+[project.scripts]
+tiny-story-train = "tiny_story.train:main"
+tiny-story-generate = "tiny_story.generate:main"
+tiny-story-data = "tiny_story.data:main"
+tiny-story-profile = "tiny_story.profile_train:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+# PyPI's Windows torch wheel is CPU-only, and its version is ahead of the
+# CUDA builds. Pin torch to the CUDA 13 index so uv does not pick +cpu.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "tensorboard>=2.18.0",
+    "torch-tb-profiler>=0.4.3",
+]

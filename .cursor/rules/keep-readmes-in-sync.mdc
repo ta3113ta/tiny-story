@@ -1,0 +1,26 @@
+---
+description: Keep project README and HF model card updated when docs-affecting changes land
+alwaysApply: true
+---
+
+# Keep READMEs in sync
+
+Whenever a change affects how this project works, is used, trained, exported, or uploaded, update **both**:
+
+1. [`README.md`](README.md) — project docs (Thai)
+2. [`hf_export/README.md`](hf_export/README.md) — Hugging Face model card (English YAML + markdown)
+
+## What counts as docs-affecting
+
+- Model architecture / hyperparameters
+- Checkpoint paths or export format (e.g. `.pt` → `.safetensors`)
+- Upload / Hub repo flow (`upload_to_hf.py`, repo id, files on Hub)
+- Training data, tokenizer, or load/generate usage
+- Notebook rename or major workflow changes
+
+## How to update
+
+- Keep facts aligned across both files (weights filename, config fields, repo id, load snippet).
+- Project README can stay broader (data, training, batching).
+- `hf_export/README.md` stays a Hub model card: frontmatter, model details, files, load example.
+- If Hub-facing card text changed and an upload is in scope, re-upload `hf_export/README.md` (or note that Hub still needs sync).

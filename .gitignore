@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tokenized TinyStories
+data/*.h5
+
+# Training checkpoints / experiment runs
+checkpoints/
+runs/
+
+# W&B local logs
+wandb/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# huggingface 
+hf_export/model.safetensors
